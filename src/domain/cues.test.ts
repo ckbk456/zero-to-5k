@@ -102,3 +102,25 @@ test('every plan session produces a valid, ordered schedule', () => {
     }
   }
 });
+
+test('week 4 recovery cues match the physical-device regression schedule', () => {
+  const { cues } = buildSchedule(
+    getSession(RACE_WALKING_PLAN, 4, 0),
+    'race-walking',
+  );
+  assert.deepEqual(
+    cues.map(({ atMs, text }) => [atMs / 1000, text]),
+    [
+      [0, 'Walk'],
+      [300, 'Race walk'],
+      [540, 'Walk'],
+      [630, 'Race walk'],
+      [870, 'Walk'],
+      [960, 'Race walk'],
+      [1200, 'Walk'],
+      [1290, 'Race walk'],
+      [1530, 'Walk'],
+      [1830, 'Done'],
+    ],
+  );
+});

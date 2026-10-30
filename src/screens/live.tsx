@@ -269,12 +269,13 @@ export function LiveScreen() {
             Keep the screen on
           </Text>
           <Body>
-            Cues stop if the phone locks. To {ACTIVITY_COPY[activity].verb} with
-            the screen off, allow Zero to 5K to save workouts in the Health app
-            (Sharing → Apps), on iOS 26 or later.
+            {state.backgroundError ??
+              'Cues stop if the phone locks. Allow workout access in Health on iOS 26 or later, and keep this screen open if screen-off support is unavailable.'}
           </Body>
         </Card>
       )}
+
+      {state.cueWarning && <ErrorText>{state.cueWarning}</ErrorText>}
 
       <Button
         label={paused ? 'Resume' : 'Pause'}

@@ -7,7 +7,7 @@
     "platforms": ["ios", "android"],
     "icon": "./assets/images/icon.png",
     "userInterfaceStyle": "automatic",
-    "plugins": ["expo-router", "expo-sqlite"],
+    "plugins": ["expo-router", "expo-sqlite", "./plugins/with-ios-scenes"],
     "experiments": {
       "typedRoutes": true
     },
@@ -16,7 +16,7 @@
       "appleTeamId": "5U4584QFCQ",
       "supportsTablet": false,
       "infoPlist": {
-        "UIBackgroundModes": ["audio", "workout-processing"],
+        "UIBackgroundModes": ["audio", "processing"],
         "NSHealthShareUsageDescription": "Zero to 5K does not read your health data.",
         "NSHealthUpdateUsageDescription": "Zero to 5K starts an Apple Health workout session so your workout cues keep playing with the screen off."
       },
@@ -24,7 +24,7 @@
         "com.apple.developer.healthkit": true,
         "com.apple.developer.healthkit.access": []
       },
-      "buildNumber": "2"
+      "buildNumber": "3"
     },
     "android": {
       "package": "com.khangcao.buildto30",

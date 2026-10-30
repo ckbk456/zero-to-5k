@@ -41,14 +41,23 @@ public class SessionRuntimeModule: Module {
       }
     }.runOnQueue(.main)
 
-    AsyncFunction("start") { (config: StartConfig) -> [String: Any] in
-      try SessionEngine.shared.start(
-        sessionKey: config.sessionKey,
-        segments: config.segments.map { Segment(label: $0.label, durationMs: $0.durationMs) },
-        cues: config.cues.map { Cue(atMs: $0.atMs, text: $0.text) },
-        speech: config.speech,
-        vibration: config.vibration)
-      return SessionEngine.shared.snapshot()
+    AsyncFunction("start") { (config: StartConfig, promise: Promise) in
+      do {
+        try SessionEngine.shared.start(
+          sessionKey: config.sessionKey,
+          segments: config.segments.map { Segment(label: $0.label, durationMs: $0.durationMs) },
+          cues: config.cues.map { Cue(atMs: $0.atMs, text: $0.text) },
+          speech: config.speech,
+          vibration: config.vibration
+        ) { result in
+          switch result {
+          case .success(let state): promise.resolve(state)
+          case .failure(let error): promise.reject(error)
+          }
+        }
+      } catch {
+        promise.reject(error)
+      }
     }.runOnQueue(.main)
 
     AsyncFunction("pause") { () -> [String: Any] in
