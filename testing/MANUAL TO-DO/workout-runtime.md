@@ -32,3 +32,11 @@ Emulator runs are development evidence, not physical-device QA; they cannot show
 - Android missing/unavailable speech engine or speak failure releases audio focus within the bounded watchdog; other audio must recover. API24/25 notification, audio-focus and vibration fallbacks need an older-device test separately.
 - iOS cue options request pausing spoken audio and ducking music; actual behavior depends on the other app and needs physical-device checks.
 - Cue rehearsal is not a workout and never writes a session row. Unmount cleanup must not stop a later workout.
+
+## iPhone week 4 regression — build 3
+
+Use the existing app/data and a self-contained development-signed Release build, with no debugger or Metro. Start week 4 and wait until the live timer appears. Lock the phone and leave it locked for all 30:30. Expected cue times: Walk 0:00; Race walk 5:00; Walk 9:00; Race walk 10:30; Walk 14:30; Race walk 16:00; Walk 20:00; Race walk 21:30; Walk 25:30; Done 30:30. Record what is actually heard, particularly all recovery Walk cues and Done. Then repeat with the same brief unlock before a transition that made the previous build appear to work. Short rehearsal is not a substitute.
+
+Repeat pause/resume/end during a chime and word: no old word should arrive after pausing or ending, no duplicate words on resume, and music must recover. Also check Health permission denied, locking during startup, Bluetooth/headphone changes, silent mode, and background audio/podcasts. The fallback uses system sounds; its completion callback does not establish audibility, routing, or ducking.
+
+Retrieve `Library/Caches/session-runtime-diagnostics.log` from the app container after each failure before doing many more sessions (512-line retention). Compare scheduled versus actual elapsed time, workout readiness, activation error, primary/fallback request, callback/timeout, and lifecycle events. The earlier device log showed on-time Walk scheduling followed by audio activation error `561015905`; it did not show a missing timer tick. See [diagnosis](../../docs/research/ios-screen-off-cues.md).

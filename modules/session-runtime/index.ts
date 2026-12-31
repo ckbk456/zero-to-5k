@@ -14,6 +14,8 @@ export interface RuntimeState {
   pausedBy: 'user' | 'call' | 'background' | null;
   // False on iOS when no workout session could start: the screen must stay on.
   backgroundCapable: boolean;
+  backgroundError?: string | null;
+  cueWarning?: string | null;
 }
 
 export interface RuntimeSegment {
