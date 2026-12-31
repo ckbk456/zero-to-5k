@@ -20,3 +20,7 @@ Verification boundaries: host state tests check lifecycle decisions; JS tests/ex
 - Full-duration screen-off audibility is pending the user's test. No workout was started by the agent.
 
 Task-owned Mac build records, original device diagnostics, and before/after SQLite backups are retained locally, outside Git. Device data is excluded from Git.
+
+## Dependency update after build 3 — 2026-12-31
+
+The source moved from Expo 57.0.30 to 57.0.34 with its matching SDK 57 patches, because the CI compatibility check rejects the older set. On the updated packages, 60 tests, both mobile exports, doctor (21/21), and iOS project generation passed; the generated AppDelegate still starts React Native through `SceneDelegate`. Build 3 on the phone was compiled with the older packages. No native build has been compiled or run with the updated ones.
