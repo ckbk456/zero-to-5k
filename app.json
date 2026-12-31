@@ -5,7 +5,7 @@
     "version": "0.2.0",
     "scheme": "zeroto5k",
     "platforms": ["ios", "android"],
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/racewalk-icon.png",
     "userInterfaceStyle": "automatic",
     "plugins": ["expo-router", "expo-sqlite"],
     "experiments": {

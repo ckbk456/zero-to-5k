@@ -24,9 +24,12 @@ expo-env.d.ts
 *.pem
 *.key
 *.p12
+*.p8
 *.mobileprovision
 *.jks
 *.keystore
+credentials.json
+google-service-account*.json
 recordings/
 artifacts/
 npm-debug.*

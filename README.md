@@ -37,6 +37,12 @@ npm run doctor
 
 Session history, effort/pain answers and settings are stored on the device. System backups may include app data; there is no app-level cloud sync or encryption. Device databases and credentials are ignored by Git. Historical running and 16-stage race-walking definitions remain in code for data compatibility.
 
+## Prepare a release
+
+The [release guide](docs/release.md) covers public Expo project identity, signing, hidden credential entry, native build profiles, and exact-build store uploads. `npm run release:check` checks local inputs without contacting a provider; missing configuration is expected until account setup is complete. The regular test chain includes release-tooling checks.
+
+Review the [privacy policy draft](docs/privacy.md) and [store-listing draft](docs/store-listing.md) before publication. No Expo cloud project or store release has been created by the configuration alone. Signed builds, physical-device acceptance, curriculum review, and store approval are separate gates.
+
 ## License
 
 No project-wide open-source license has been selected. Public visibility does not grant a project-wide reuse license. Third-party components retain their own licenses; see [third-party notices](THIRD_PARTY_NOTICES.md).
