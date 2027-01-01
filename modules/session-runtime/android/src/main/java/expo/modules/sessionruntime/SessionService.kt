@@ -94,7 +94,7 @@ class SessionService : Service() {
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) Notification.Builder(this, CHANNEL_ID)
       else Notification.Builder(this)
     builder
-        .setSmallIcon(android.R.drawable.ic_media_play)
+        .setSmallIcon(R.drawable.ic_session)
         .setContentTitle(SessionEngine.title)
         .setContentText(if (paused) "Paused · $label" else label)
         .setOngoing(true)

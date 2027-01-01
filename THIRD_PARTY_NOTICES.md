@@ -1,6 +1,8 @@
 # Third-party notices
 
-Bootstrapped with `create-expo-app@5.0.0` and `expo-template-default@57.0.32`. Dependency choices and the placeholder `assets/images/icon.png` derive from Expo's template. See [Expo's MIT license](https://github.com/expo/expo/blob/main/LICENSE). The icon is a development placeholder, not final branding.
+Bootstrapped with `create-expo-app@5.0.0` and `expo-template-default@57.0.32`. Dependency choices derive from Expo's template. See [Expo's MIT license](https://github.com/expo/expo/blob/main/LICENSE).
+
+The app icon and mark are original artwork (see [brand](docs/brand.md)). The "Zero to 5K" lettering is outlined from Saira SemiCondensed ExtraBold, Copyright 2016 The Saira Project Authors, under the [SIL Open Font License 1.1](https://openfontlicense.org/). The font itself is not distributed.
 
 Dependencies retain their package licenses. External research and reference screenshots are not redistributed. No project-wide license for newly authored code has been selected.
 

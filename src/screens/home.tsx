@@ -23,6 +23,7 @@ import { settle } from '@/session/controller';
 import { useProgram } from '@/session/use-program';
 import { setPreferredActivity } from '@/storage/database';
 import { useColors } from '@/theme/colors';
+import { BrandLogo } from '@/ui/brand';
 import {
   Body,
   Button,
@@ -33,7 +34,6 @@ import {
   Loading,
   Row,
   Screen,
-  Title,
   formatMinutes,
 } from '@/ui/kit';
 
@@ -142,7 +142,7 @@ export function HomeScreen() {
   return (
     <Screen edgeToEdge>
       <View style={{ gap: 6 }}>
-        <Title>Zero to 5K</Title>
+        <BrandLogo />
         <Body muted>
           Race walking, one session at a time. Build toward 40 continuous
           minutes at your own pace.

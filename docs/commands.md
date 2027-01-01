@@ -26,4 +26,6 @@ CI installs and runs the quality gate, dependency compatibility, and mobile expo
 
 Native cue state checks (macOS): `mkdir -p .local/native-tests && xcrun swiftc modules/session-runtime/ios/CueDelivery.swift testing/native/CueDeliveryTests.swift -o .local/native-tests/cue-delivery && .local/native-tests/cue-delivery`. This host check exercises activation-denied eligibility, callback deduplication, cancellation, deadlines, and final-cue lifetime; it does not run iPhone audio APIs.
 
+Regenerate the icon, launch and logo artwork with `node scripts/generate-brand.mjs` (seconds, low CPU; npx fetches a pinned SVG renderer the first time). Commit its output; see [brand](brand.md).
+
 Regenerate the five short iOS fallback words on macOS with `bash scripts/generate-cue-words.sh` (Samantha, mono 22,050 Hz linear PCM CAF). Commit these resources with the module. Clean prebuild applies `plugins/with-ios-scenes.js`; do not hand-edit generated AppDelegate as a delivery step.

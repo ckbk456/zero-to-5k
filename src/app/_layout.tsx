@@ -2,32 +2,17 @@ import { Suspense } from 'react';
 import { Stack } from 'expo-router/stack';
 import { SQLiteProvider } from 'expo-sqlite';
 import { StatusBar } from 'expo-status-bar';
-import { ActivityIndicator, View } from 'react-native';
 
 import { migrateDatabase } from '@/storage/database';
 import { useColors } from '@/theme/colors';
+import { LaunchView } from '@/ui/brand';
 
 export { ErrorBoundary } from 'expo-router';
 
 export default function RootLayout() {
   const colors = useColors();
   return (
-    <Suspense
-      fallback={
-        <View
-          style={{
-            flex: 1,
-            justifyContent: 'center',
-            backgroundColor: colors.background,
-          }}
-        >
-          <ActivityIndicator
-            color={colors.accent}
-            accessibilityLabel="Loading"
-          />
-        </View>
-      }
-    >
+    <Suspense fallback={<LaunchView />}>
       <SQLiteProvider
         databaseName="zero-to-5k.db"
         onInit={migrateDatabase}

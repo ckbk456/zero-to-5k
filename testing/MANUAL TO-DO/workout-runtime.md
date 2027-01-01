@@ -33,7 +33,7 @@ Emulator runs are development evidence, not physical-device QA; they cannot show
 - iOS cue options request pausing spoken audio and ducking music; actual behavior depends on the other app and needs physical-device checks.
 - Cue rehearsal is not a workout and never writes a session row. Unmount cleanup must not stop a later workout.
 
-## iPhone week 4 regression — build 3
+## iPhone week 4 regression — build 3 or later
 
 Use the existing app/data and a self-contained development-signed Release build, with no debugger or Metro. Start week 4 and wait until the live timer appears. Lock the phone and leave it locked for all 30:30. Expected cue times: Walk 0:00; Race walk 5:00; Walk 9:00; Race walk 10:30; Walk 14:30; Race walk 16:00; Walk 20:00; Race walk 21:30; Walk 25:30; Done 30:30. Record what is actually heard, particularly all recovery Walk cues and Done. Then repeat with the same brief unlock before a transition that made the previous build appear to work. Short rehearsal is not a substitute.
 
