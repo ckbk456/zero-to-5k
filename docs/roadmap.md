@@ -4,7 +4,7 @@ Updated 2026-10-19. Core first: the MVP was specified for running; on 2026-10-18
 
 ## M0 — Scaffold (done)
 
-Native home screen, SQLite activity preference and migration, host SQL tests, repository workflow, CI definitions, public research. Results live in [bootstrap](bootstrap.md). Device QA, final identity/icon, and license selection remain pending.
+Native home screen, SQLite activity preference and migration, host SQL tests, repository workflow, CI definitions, public research. Results live in [bootstrap](bootstrap.md). Device QA and license selection remain pending; the identity and icon are described in [brand](brand.md).
 
 ## Gate — MVP spec review (done)
 

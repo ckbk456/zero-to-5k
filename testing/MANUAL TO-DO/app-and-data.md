@@ -14,6 +14,7 @@ Record device/build/date/steps/actual result for every performed check. Emulator
 10. Cue rehearsal: Settings/preview/guide launch30 seconds, words Walk/Race walk/Walk/Done. No training row is written. Leaving or immediately starting a workout never lets rehearsal cleanup reset it. Sound-off/vibration settings are respected.
 11. Guide: text available offline; official-rules link is explicit. No claim that the timer judges legal gait or protects knees.
 12. Small screens, large text, light/dark, VoiceOver/TalkBack focus, comfortable touch targets, offline use, and error/retry paths. Loading failures should show a retry/error rather than an endless spinner.
+13. Brand: the home-screen icon is the track-shaped zero in the light, dark and tinted appearances (iOS) and under round and themed masks (Android). The launch screen shows the same mark in light and dark and hands over to the app without a jump. Home shows the logo, which grows with large text without clipping and is read as "Zero to 5K". The Android workout notification shows the mark, not a play symbol.
 
 ## Evidence
 

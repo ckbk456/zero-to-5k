@@ -1,11 +1,15 @@
 import { useState } from 'react';
 import { router } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
+import { View } from 'react-native';
 
 import { updateSettings } from '@/storage/database';
+import { useColors } from '@/theme/colors';
+import { BrandMark } from '@/ui/brand';
 import { Body, Button, Card, ErrorText, Screen, Title } from '@/ui/kit';
 
 export function WelcomeScreen() {
+  const colors = useColors();
   const db = useSQLiteContext();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -24,6 +28,18 @@ export function WelcomeScreen() {
 
   return (
     <Screen>
+      <View
+        style={{
+          alignItems: 'center',
+          paddingVertical: 36,
+          borderRadius: 28,
+          borderCurve: 'continuous',
+          backgroundColor: colors.lane,
+        }}
+      >
+        <BrandMark height={148} onLane />
+      </View>
+
       <Title>Build your race walk</Title>
       <Body>
         12 stages to 40 continuous minutes — 5 km at 8:00/km. Your time counts

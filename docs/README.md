@@ -5,6 +5,7 @@
 - [Product](logic/product.md): accepted time-based outcomes.
 - [Architecture and data](logic/architecture.md): implemented behavior and persistence.
 - [Commands](commands.md): exact local and CI commands.
+- [Brand](brand.md): mark, colors, lettering, and how to regenerate the artwork.
 - [Roadmap](roadmap.md): future work and release gates.
 - [Manual testing](../testing/MANUAL%20TO-DO/README.md): consolidated device/lifecycle checks.
 

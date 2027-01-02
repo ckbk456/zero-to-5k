@@ -7,11 +7,32 @@
     "platforms": ["ios", "android"],
     "icon": "./assets/images/icon.png",
     "userInterfaceStyle": "automatic",
-    "plugins": ["expo-router", "expo-sqlite", "./plugins/with-ios-scenes"],
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash.png",
+          "imageWidth": 160,
+          "backgroundColor": "#F2F5FA",
+          "dark": {
+            "image": "./assets/images/splash-dark.png",
+            "backgroundColor": "#071327"
+          }
+        }
+      ],
+      "./plugins/with-ios-scenes"
+    ],
     "experiments": {
       "typedRoutes": true
     },
     "ios": {
+      "icon": {
+        "light": "./assets/images/icon.png",
+        "dark": "./assets/images/icon-dark.png",
+        "tinted": "./assets/images/icon-tinted.png"
+      },
       "bundleIdentifier": "com.khangcao.buildto30",
       "appleTeamId": "5U4584QFCQ",
       "supportsTablet": false,
@@ -24,10 +45,15 @@
         "com.apple.developer.healthkit": true,
         "com.apple.developer.healthkit.access": []
       },
-      "buildNumber": "3"
+      "buildNumber": "4"
     },
     "android": {
       "package": "com.khangcao.buildto30",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-foreground.png",
+        "monochromeImage": "./assets/images/adaptive-monochrome.png",
+        "backgroundColor": "#163C9E"
+      },
       "versionCode": 2
     },
     "orientation": "portrait"
